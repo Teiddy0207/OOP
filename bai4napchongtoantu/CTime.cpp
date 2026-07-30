@@ -14,7 +14,7 @@ class CTime {
         }
 
         this->hour=totalSeconds / 3600;
-        this->minute=(totalSeconds / 3600) / 60;
+        this->minute=(totalSeconds % 3600) / 60;
         this->second = totalSeconds % 60;
     }
 

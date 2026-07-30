@@ -11,10 +11,16 @@ class CVector {
     public:
         CVector(){
             this->size =0;
-            this->data = new int[0];
+            this->data = nullptr;
         }
 
         CVector(int size){
+            if(size < 0){
+                this->size = 0;
+                this->data = nullptr;
+                return;
+            }
+            
             this->size=size;
             this->data = new int[size];
             for(int i = 0; i< size;i++){
@@ -65,11 +71,11 @@ class CVector {
         }
 
         CVector operator+(const CVector& other) const {
-    CVector result(this->size);         
-    for(int i = 0; i < this->size; i++){
-        result.data[i] = this->data[i] +  other.data[i];           
-    }
-    return result;
+            CVector result(this->size);         
+        for(int i = 0; i < this->size; i++){
+            result.data[i] = this->data[i] +  other.data[i];           
+        }
+        return result;
 }
 
 
@@ -124,6 +130,14 @@ int main(){
 
     cout << "d == b ? " << (d == b) << endl;
     cout << "d != b ? " << (d != b) << endl;
+
+
+    int n;
+
+    CVector* ds = new CVector[n];
+    ds[0] = CVector(2); // Vector 0 có 2 phần tử
+    ds[0][0] = 10;
+    ds[0][1] = 20;
 
     return 0;
 }
