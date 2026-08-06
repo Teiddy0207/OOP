@@ -94,6 +94,9 @@ public:
         hd.HienThi();
         return os;
     }
+
+    //cau 5
+    friend double TinhTienSauGiamGia(HopDongThue &hd, double phanTramGiam);
 };
 
 //cau 3
@@ -210,10 +213,14 @@ public:
     }
 };
 
-//cau 5
 double TinhTienSauGiamGia(HopDongThue &hd, double phanTramGiam) {
+    if (phanTramGiam < 0 || phanTramGiam > 100)
+        throw invalid_argument("Phan tram giam gia khong hop le");
     double tien = hd.TinhTienThue();
-    return tien - tien * phanTramGiam / 100;
+    double tienSauGiam = tien - tien * phanTramGiam / 100;
+    cout << "Khach hang " << hd.hoTenKhachHang << " (HD: " << hd.maHopDong
+         << ") thanh toan sau giam gia: " << tienSauGiam << endl;
+    return tienSauGiam;
 }
 
 //cau 6
