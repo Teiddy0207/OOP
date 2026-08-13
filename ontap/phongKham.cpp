@@ -243,7 +243,8 @@ double TinhTongTienKham(const vector<PhieuKham*> &ds){
 void TimPhieuTienKhamLonNhat(const vector<PhieuKham*> &ds) {
     PhieuKham *max = ds[0];
     for(int i = 0; i< ds.size(); i++){
-        if(*ds[i] > *max){
+        // if(*ds[i] > *max){
+        if(ds[i]->TinhTienKham() > max ->TinhTienKham()){
             max = ds[i];
         }
 
@@ -251,15 +252,17 @@ void TimPhieuTienKhamLonNhat(const vector<PhieuKham*> &ds) {
 
     cout << "\nPhieu co tien kham lon nhat:\n";
     (*max).HienThi();
+    //hoặc dùng max->HienThi();
 }
 
 
 void GiaiPhongBoNho(vector<PhieuKham*> &ds) {
-    for (size_t i = 0; i < ds.size(); ++i) {
+    for (int i = 0; i < ds.size(); ++i) {
         delete ds[i];
     }
     ds.clear();
 }
+
 
 
 int main(){
@@ -267,13 +270,11 @@ int main(){
     int luaChon;
 
   do {
-        cout << "\n============== QUẢN LÝ DỊCH VỤ KHÁM BỆNH ==============\n";
         cout << "1. Nhap danh sach phieu kham\n";
         cout << "2. Hien thi danh sach phieu kham\n";
         cout << "3. Tinh tong tien kham\n";
         cout << "4. Tim phieu kham co tien kham lon nhat\n";
         cout << "0. Thoat\n";
-        cout << "========================================================\n";
         cout << "Nhap lua chon: ";
         cin >> luaChon;
 
